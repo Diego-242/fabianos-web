@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LOCALES, SITE, url } from '../data/site';
+---
+
+<Layout title="Tu pedido" description="Revisa tu pedido y envíalo por WhatsApp al local de Fabiano's que prefieras.">
+  <div class="page-hero wrap">
+    <h1 class="page-title">Tu <em>pedido</em></h1>
+    <p class="page-lead">Revisa, completa tus datos y envíalo. El local te confirma por WhatsApp en el mismo chat.</p>
+  </div>
+
+  <section class="wrap checkout" id="checkout" data-wa={SITE.whatsapp} style="padding-top:1rem">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Resumen</h2>
+        <button type="button" class="link" id="clearBtn">Vaciar</button>
+      </div>
+      <div id="lines"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="icon">🍕</div>
+        <p>Todavía no agregas nada.</p>
+        <a class="btn btn-red" href={url('/menu/')}>Ir al menú</a>
+      </div>
+      <div class="sum" id="sum">
+        <div><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="muted"><span>Envío</span><span id="shipping">Se confirma por WhatsApp</span></div>
+        <div class="grand"><span>Total</span><span id="grand">$0.00</span></div>
+      </div>
+    </div>
+
+    <form class="panel form" id="orderForm" novalidate>
+      <h2>Datos de entrega</h2>
+
+      <fieldset class="seg">
+        <legend class="sr-only">Tipo de pedido</legend>
+        <label><input type="radio" name="mode" value="delivery" checked /><span>🛵 Delivery</span></label>
+        <label><input type="radio" name="mode" value="pickup" /><span>🏃 Retiro en local</span></label>
+      </fieldset>
+
+      <label
+        >Local
+        <select name="local" required>
+          {LOCALES.map((l) => <option value={l.name}>{l.name} · {l.address}</option>)}
+        </select>
+      </label>
+      <label>Nombre<input name="name" autocomplete="name" placeholder="¿A nombre de quién?" required /></label>
+      <label>Teléfono<input name="phone" type="tel" autocomplete="tel" placeholder="09…" inputmode="tel" /></label>
+      <label class="addr">Dirección de entrega<input name="address" autocomplete="street-address" placeholder="Calle, número y referencia" /></label>
+      <label
+        >Forma de pago
+        <select name="pay">
+          <option>Efectivo</option>
+          <option>Transferencia</option>
+          <option>Tarjeta al recibir</option>
+        </select>
+      </label>
+      <label>Notas (opcional)<textarea name="notes" rows="2" placeholder="Sin cebolla, extra salsa…"></textarea></label>
+
+      <p class="error" id="formError" role="alert"></p>
+      <button class="btn btn-green" type="submit" id="sendBtn">Enviar pedido por WhatsApp</button>
+      <p class="note">Se abrirá WhatsApp con tu pedido listo para enviar.</p>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  import { getCart, cartTotal, clearCart, onCartChange, money, escapeHtml } from '../scripts/cart';
+
+  let bound = false;
+
+  function render() {
+    const root = document.getElementById('checkout');
+    if (!root) return;
+    const lines = getCart();
+    const linesEl = document.getElementById('lines')!;
+    document.getElementById('emptyState')!.hidden = lines.length > 0;
+    document.getElementById('sum')!.hidden = lines.length === 0;
+    document.getElementById('clearBtn')!.hidden = lines.length === 0;
+    (document.getElementById('sendBtn') as HTMLButtonElement).disabled = lines.length === 0;
+    linesEl.innerHTML = lines
+      .map(
+        (l) => `<div class="line">
+          <div><b>${escapeHtml(l.name)}</b><small>${money(l.price)} c/u</small></div>
+          <div class="line-right">
+            <div class="qty"><button type="button" data-qty="${escapeHtml(l.key)}" data-delta="-1" aria-label="Quitar uno">−</button><span>${l.qty}</span><button type="button" data-qty="${escapeHtml(l.key)}" data-delta="1" aria-label="Agregar uno">+</button></div>
+            <b class="line-total">${money(l.price * l.qty)}</b>
+          </div></div>`,
+      )
+      .join('');
+    const t = money(cartTotal(lines));
+    document.getElementById('subtotal')!.textContent = t;
+    document.getElementById('grand')!.textContent = t;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('orderForm') as HTMLFormElement | null;
+    if (!form) return;
+    const root = document.getElementById('checkout')!;
+    if (!bound) {
+      onCartChange(render);
+      bound = true;
+    }
+    render();
+
+    const addr = form.querySelector<HTMLElement>('.addr')!;
+    const syncMode = () => {
+      const mode = (form.elements.namedItem('mode') as RadioNodeList).value;
+      addr.hidden = mode !== 'delivery';
+    };
+    form.addEventListener('change', syncMode);
+    syncMode();
+
+    document.getElementById('clearBtn')!.addEventListener('click', () => {
+      if (confirm('¿Vaciar todo el pedido?')) clearCart();
+    });
+    // Los botones +/− (data-qty) se manejan por delegación global en cart.ts
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const err = document.getElementById('formError')!;
+      const mode = get('mode');
+      if (!get('name')) {
+        err.textContent = 'Escribe tu nombre para continuar.';
+        (form.elements.namedItem('name') as HTMLInputElement).focus();
+        return;
+      }
+      if (mode === 'delivery' && !get('address')) {
+        err.textContent = 'Falta la dirección de entrega.';
+        (form.elements.namedItem('address') as HTMLInputElement).focus();
+        return;
+      }
+      err.textContent = '';
+      const lines = getCart();
+      const items = lines.map((l) => `• ${l.qty} × ${l.name} — ${money(l.price * l.qty)}`).join('\n');
+      const msg = [
+        "¡Hola Fabiano's! 🍕 Quiero hacer un pedido:",
+        '',
+        items,
+        '',
+        `*Total: ${money(cartTotal(lines))}*`,
+        '',
+        mode === 'delivery' ? `🛵 Delivery a: ${get('address')}` : '🏃 Retiro en local',
+        `📍 Local: ${get('local')}`,
+        `👤 Nombre: ${get('name')}`,
+        get('phone') ? `📞 Teléfono: ${get('phone')}` : null,
+        `💵 Pago: ${get('pay')}`,
+        get('notes') ? `📝 Notas: ${get('notes')}` : null,
+      ]
+        .filter((x) => x !== null)
+        .join('\n');
+      window.open(`https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  });
+</script>
+
+<style>
+  .checkout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 1.6rem;
+  }
+  .panel h2 {
+    font-size: 1.6rem;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+  .link {
+    color: var(--tomato);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .sum {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .sum div {
+    display: flex;
+    justify-content: space-between;
+  }
+  .sum .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .sum .grand {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 800;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.7rem;
+    margin-top: 0.3rem;
+  }
+  .sum[hidden],
+  .addr[hidden] {
+    display: none;
+  }
+  .empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+  }
+  .empty .icon {
+    font-size: 3rem;
+  }
+  .empty .btn {
+    margin-top: 1rem;
+  }
+  .form {
+    display: grid;
+    gap: 0.9rem;
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+  }
+  .form label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    display: grid;
+    gap: 0.3rem;
+  }
+  .form input:not([type='radio']),
+  .form select,
+  .form textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 400;
+    font-size: 1rem;
+  }
+  .form input:focus,
+  .form select:focus,
+  .form textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .seg {
+    border: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .seg label {
+    display: block;
+    cursor: pointer;
+  }
+  .seg input {
+    position: absolute;
+    opacity: 0;
+  }
+  .seg span {
+    display: block;
+    text-align: center;
+    padding: 0.6rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .seg input:checked + span {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .seg input:focus-visible + span {
+    outline: 3px solid var(--crust);
+  }
+  .error {
+    color: var(--tomato-dk);
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-height: 1.2em;
+  }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .checkout {
+      grid-template-columns: 1fr;
+    }
+    .form {
+      position: static;
+    }
+  }
+</style>

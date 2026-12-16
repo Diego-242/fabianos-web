@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import DishCard from '../../components/DishCard.astro';
+import { CATEGORIES, MENU, dishesIn } from '../../data/menu';
+import { url } from '../../data/site';
+---
+
+<Layout title="Menú" description={`Menú completo de Fabiano's Cuenca: ${MENU.length} platos con foto y precio.`}>
+  <div class="page-hero wrap">
+    <h1 class="page-title">Nuestro <em>menú</em></h1>
+    <p class="page-lead">{MENU.length} platos con foto y precio. Busca tu favorito o entra a una categoría.</p>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"
+        ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg
+      >
+      <input id="q" type="search" placeholder="Buscar: carbonara, alitas, tiramisú…" aria-label="Buscar en el menú" autocomplete="off" />
+      <span id="qCount" class="q-count"></span>
+    </label>
+  </div>
+
+  <CategoryTabs active="all" />
+
+  <div class="wrap sections">
+    {
+      CATEGORIES.map((c) => (
+        <section class="cat-section" data-cat-section>
+          <div class="cat-head">
+            <h2 style={`--c:${c.color}`}>{c.name}</h2>
+            <a href={url(`/menu/${c.id}/`)}>Ver solo {c.short.toLowerCase()} →</a>
+          </div>
+          <div class="grid">
+            {dishesIn(c.id).map((d) => (
+              <DishCard dish={d} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    <p class="empty" id="empty" hidden>No encontramos ese plato 🍕 Prueba con otra palabra.</p>
+  </div>
+</Layout>
+
+<script>
+  const norm = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase();
+
+  document.addEventListener('astro:page-load', () => {
+    const input = document.querySelector<HTMLInputElement>('#q');
+    if (!input) return;
+    const count = document.getElementById('qCount')!;
+    const empty = document.getElementById('empty')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-search]')].map((el) => ({ el, text: norm(el.dataset.search!) }));
+
+    input.addEventListener('input', () => {
+      const q = norm(input.value.trim());
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = !q || c.text.includes(q);
+        c.el.hidden = !ok;
+        if (ok) shown++;
+      });
+      document.querySelectorAll<HTMLElement>('[data-cat-section]').forEach((s) => {
+        s.hidden = !s.querySelector('[data-search]:not([hidden])');
+      });
+      count.textContent = q ? `${shown} resultado${shown === 1 ? '' : 's'}` : '';
+      empty.hidden = shown > 0;
+    });
+  });
+</script>
+
+<style>
+  .search {
+    margin-top: 1.6rem;
+    position: relative;
+    display: block;
+    max-width: 560px;
+  }
+  .search svg {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+  }
+  .search input {
+    width: 100%;
+    padding: 1rem 7rem 1rem 3rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 1.05rem;
+  }
+  .search input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .q-count {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .sections {
+    padding-top: 1rem;
+  }
+  .cat-section {
+    padding: 2.5rem 0 1rem;
+  }
+  .cat-section[hidden] {
+    display: none;
+  }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .cat-head h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .cat-head h2::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .cat-head a {
+    font-weight: 700;
+    color: var(--tomato);
+    text-decoration: none;
+  }
+  :global([data-search][hidden]) {
+    display: none !important;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 3rem 0;
+  }
+</style>

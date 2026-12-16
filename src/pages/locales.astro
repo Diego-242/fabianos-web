@@ -1,0 +1,226 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { DAY_NAMES, HOURS, LOCALES } from '../data/site';
+
+const embed = (q: string) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed`;
+const directions = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const days = [1, 2, 3, 4, 5, 6, 0];
+---
+
+<Layout title="Locales" description="Los 5 locales de Fabiano's en Cuenca: mapa, direcciones y horarios.">
+  <div class="page-hero wrap">
+    <h1 class="page-title">Nuestros <em>locales</em></h1>
+    <p class="page-lead">Cinco puntos en Cuenca, desde el Parque Calderón hasta Challuabamba. Elige uno para verlo en el mapa.</p>
+  </div>
+
+  <section class="wrap layout" id="locales" style="padding-top:1rem">
+    <div class="list" role="tablist" aria-label="Locales">
+      {
+        LOCALES.map((l, i) => (
+          <button
+            class="loc"
+            id={l.id}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-embed={embed(l.mapQuery)}
+            data-dir={directions(l.mapQuery)}
+          >
+            <span class="num">{i + 1}</span>
+            <span class="txt">
+              <b>{l.name}</b>
+              <span>{l.address}</span>
+            </span>
+            <span class="zone">{l.zone}</span>
+          </button>
+        ))
+      }
+
+      <div class="hours">
+        <h2>Horario</h2>
+        <p class="hours-status" data-status><span class="dot"></span><span data-status-text></span></p>
+        <table>
+          <tbody>
+            {
+              days.map((d) => (
+                <tr data-day={d}>
+                  <td>{DAY_NAMES[d]}</td>
+                  <td>
+                    {HOURS[d].open} – {HOURS[d].close}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="map">
+      <iframe id="mapFrame" title="Mapa del local seleccionado" loading="lazy" src={embed(LOCALES[0].mapQuery)} referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+      <a id="mapLink" class="btn btn-red" href={directions(LOCALES[0].mapQuery)} target="_blank" rel="noopener">Cómo llegar ↗</a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const frame = document.getElementById('mapFrame') as HTMLIFrameElement | null;
+    if (!frame) return;
+    const link = document.getElementById('mapLink') as HTMLAnchorElement;
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.loc')];
+
+    const select = (btn: HTMLButtonElement) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+      if (frame.src !== btn.dataset.embed) frame.src = btn.dataset.embed!;
+      link.href = btn.dataset.dir!;
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => select(t)));
+
+    const fromHash = tabs.find((t) => `#${t.id}` === location.hash);
+    if (fromHash) {
+      select(fromHash);
+      fromHash.scrollIntoView({ block: 'center' });
+    }
+  });
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .loc {
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    transition: 0.15s;
+    scroll-margin-top: calc(var(--nav-h) + 20px);
+  }
+  .loc:hover {
+    border-color: var(--ink);
+  }
+  .loc[aria-selected='true'] {
+    border-color: var(--tomato);
+    box-shadow: 0 0 0 3px rgba(215, 53, 31, 0.15);
+  }
+  .num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .loc[aria-selected='true'] .num {
+    background: var(--tomato);
+    color: #fff;
+  }
+  .txt {
+    flex: 1;
+  }
+  .txt b {
+    display: block;
+  }
+  .txt span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .zone {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--basil);
+  }
+  .hours {
+    margin-top: 1rem;
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 1.4rem;
+  }
+  .hours h2 {
+    font-size: 1.5rem;
+  }
+  .hours-status {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-weight: 500;
+    margin: 0.4rem 0 0.8rem;
+  }
+  .hours-status .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--tomato);
+  }
+  .hours-status:global(.is-open) .dot {
+    background: #1f9d55;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  td {
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  td:last-child {
+    text-align: right;
+  }
+  tr:global(.today) td {
+    font-weight: 700;
+    color: var(--tomato);
+  }
+  .map {
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    min-height: 520px;
+  }
+  .map iframe {
+    width: 100%;
+    height: 520px;
+    border: 0;
+    display: block;
+  }
+  .map .btn {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .map {
+      position: relative;
+      top: 0;
+      order: -1;
+      min-height: 340px;
+    }
+    .map iframe {
+      height: 340px;
+    }
+  }
+</style>

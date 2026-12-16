@@ -1,0 +1,255 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { TOPPINGS, pizzaSVG } from '../scripts/pizza';
+import { dishById } from '../data/menu';
+import { money } from '../data/site';
+
+const base = dishById('pizza-personalizada')!;
+const MAX = 3;
+const chips = Object.entries(TOPPINGS).map(([key, t]) => ({ key, label: t.label }));
+---
+
+<Layout title="Arma tu pizza" description="Crea tu pizza personalizada con 3 ingredientes y pídela por WhatsApp.">
+  <section class="builder-page">
+    <div class="wrap builder" id="builder" data-price={base.price} data-max={MAX}>
+      <div class="controls">
+        <span class="kicker">Pizza personalizada · desde {money(base.price)}</span>
+        <h1>Arma <em>tu propia</em> pizza</h1>
+        <p class="sub">Elige tres (3) ingredientes. Puedes cambiarlos cuantas veces quieras.</p>
+
+        <div class="chips" role="group" aria-label="Ingredientes">
+          {chips.map((c) => <button class="chip" type="button" data-topping={c.key} aria-pressed="false">{c.label}</button>)}
+        </div>
+
+        <div class="meter" aria-hidden="true">{Array.from({ length: MAX }, () => <span></span>)}</div>
+        <p class="meter-text" id="meterText" aria-live="polite">Elige {MAX} ingredientes</p>
+
+        <div class="foot">
+          <div>
+            <small>Tu pizza</small>
+            <div class="total">{money(base.price)}</div>
+          </div>
+          <div class="foot-actions">
+            <button class="btn btn-line light" id="randomBtn" type="button">🎲 Sorpréndeme</button>
+            <button class="btn btn-cream" id="addPizza" type="button" disabled>Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="board"></div>
+        <svg id="pizzaSvg" viewBox="0 0 300 300" role="img" aria-label="Vista previa de tu pizza" set:html={pizzaSVG([], false)} />
+        <ul class="picked" id="picked"></ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { TOPPINGS, pizzaSVG } from '../scripts/pizza';
+  import { addLine } from '../scripts/cart';
+
+  document.addEventListener('astro:page-load', () => {
+    const root = document.getElementById('builder');
+    if (!root) return;
+    const price = Number(root.dataset.price);
+    const max = Number(root.dataset.max);
+    const svg = document.getElementById('pizzaSvg')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-topping]')];
+    const meter = [...root.querySelectorAll<HTMLElement>('.meter span')];
+    const meterText = document.getElementById('meterText')!;
+    const addBtn = document.getElementById('addPizza') as HTMLButtonElement;
+    const picked = document.getElementById('picked')!;
+    let picks: string[] = [];
+
+    const render = () => {
+      chips.forEach((c) => {
+        const on = picks.includes(c.dataset.topping!);
+        c.setAttribute('aria-pressed', String(on));
+        c.disabled = !on && picks.length >= max;
+      });
+      meter.forEach((m, i) => m.classList.toggle('on', i < picks.length));
+      const left = max - picks.length;
+      meterText.textContent = left
+        ? `Te ${left === 1 ? 'falta' : 'faltan'} ${left} ingrediente${left === 1 ? '' : 's'}`
+        : '¡Lista! Tu pizza tiene sus 3 ingredientes 🎉';
+      addBtn.disabled = picks.length !== max;
+      svg.innerHTML = pizzaSVG(picks);
+      picked.innerHTML = picks.map((p) => `<li>${TOPPINGS[p].label}</li>`).join('');
+    };
+
+    root.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topping]');
+      if (chip && !chip.disabled) {
+        const k = chip.dataset.topping!;
+        picks = picks.includes(k) ? picks.filter((p) => p !== k) : [...picks, k];
+        render();
+      }
+    });
+
+    document.getElementById('randomBtn')!.addEventListener('click', () => {
+      const keys = Object.keys(TOPPINGS).sort(() => Math.random() - 0.5);
+      picks = keys.slice(0, max);
+      render();
+    });
+
+    addBtn.addEventListener('click', () => {
+      if (picks.length !== max) return;
+      const names = picks.map((p) => TOPPINGS[p].label).join(', ');
+      addLine(`custom:${[...picks].sort().join('+')}`, `Pizza personalizada (${names})`, price);
+      picks = [];
+      render();
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .builder-page {
+    padding: 3rem 0 4rem;
+  }
+  .builder {
+    background: var(--basil);
+    color: #f2efd9;
+    border-radius: 32px;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .kicker {
+    color: var(--crust);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+  }
+  h1 em {
+    color: var(--crust);
+  }
+  .sub {
+    opacity: 0.85;
+    margin: 0.8rem 0 1.6rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: 0.15s;
+  }
+  .chip:hover:not(:disabled) {
+    border-color: #fff;
+  }
+  .chip[aria-pressed='true'] {
+    background: #f2efd9;
+    color: var(--basil);
+    border-color: #f2efd9;
+  }
+  .chip:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .meter {
+    display: flex;
+    gap: 0.4rem;
+    margin: 1.6rem 0 0.4rem;
+  }
+  .meter span {
+    flex: 1;
+    height: 6px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: 0.2s;
+  }
+  .meter span:global(.on) {
+    background: var(--crust);
+  }
+  .meter-text {
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .foot small {
+    opacity: 0.7;
+  }
+  .total {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: #fff;
+    line-height: 1;
+  }
+  .foot-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .light {
+    color: #f2efd9;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .board {
+    position: absolute;
+    inset: 2%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #c58a52, #8a5328 70%);
+    box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.5);
+  }
+  .stage svg {
+    position: absolute;
+    inset: 7%;
+    width: 86%;
+    height: 86%;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
+  }
+  .picked {
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+  }
+  .picked :global(li) {
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    animation: pop 0.3s both;
+  }
+  @media (max-width: 900px) {
+    .builder {
+      grid-template-columns: 1fr;
+      padding: 2rem 1.4rem;
+    }
+    .stage {
+      order: -1;
+      max-width: 360px;
+      width: 100%;
+      margin: auto;
+    }
+  }
+</style>

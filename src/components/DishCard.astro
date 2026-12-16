@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import { BADGES, dishImage, getCategory, type Dish } from '../data/menu';
+import { money, url } from '../data/site';
+
+interface Props {
+  dish: Dish;
+  showCategory?: boolean;
+}
+const { dish, showCategory = false } = Astro.props;
+const img = dishImage(dish);
+const cat = getCategory(dish.cat);
+const badge = BADGES[dish.id];
+const isCustom = dish.id === 'pizza-personalizada';
+const isPhoto = !!dish.image && /\.jpe?g$/.test(dish.image);
+---
+
+<article class="card" data-search={`${dish.name} ${dish.desc} ${cat.name}`.toLowerCase()}>
+  <div class:list={['media', { photo: isPhoto }]} style={`--c:${cat.color}`}>
+    {
+      img ? (
+        <Image src={img} alt={dish.name} width={420} quality={80} loading="lazy" />
+      ) : (
+        <div class="placeholder" aria-hidden="true">
+          <span>{dish.name.charAt(0)}</span>
+          <small>Foto próximamente</small>
+        </div>
+      )
+    }
+    {badge && <span class="badge">{badge}</span>}
+  </div>
+  <div class="info">
+    {showCategory && <span class="cat"><i style={`background:${cat.color}`}></i>{cat.short}</span>}
+    <h3>{dish.name}</h3>
+    {dish.desc && <p>{dish.desc}</p>}
+    <div class="row">
+      <div class="price">{dish.from && <small>desde</small>}{money(dish.price)}</div>
+      {
+        isCustom ? (
+          <a class="add" href={url('/arma-tu-pizza/')} aria-label="Armar mi pizza">→</a>
+        ) : (
+          <button class="add" data-add={dish.id} data-name={dish.name} data-price={dish.price} aria-label={`Agregar ${dish.name}`}>
+            +
+          </button>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: radial-gradient(circle at 50% 60%, #fff 0%, #fbf4e6 75%);
+    overflow: hidden;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.4rem;
+    transition: transform 0.4s;
+  }
+  .media.photo img {
+    object-fit: cover;
+    padding: 0;
+  }
+  .card:hover .media img {
+    transform: scale(1.06) rotate(-1deg);
+  }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: repeating-linear-gradient(45deg, #f6ecd8 0 12px, #f2e5cb 12px 24px);
+  }
+  .placeholder span {
+    width: 86px;
+    height: 86px;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--c);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 800;
+    font-style: italic;
+    box-shadow: 0 0 0 8px #fff;
+  }
+  .placeholder small {
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+  .info {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+  .cat {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cat i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  h3 {
+    font-size: 1.22rem;
+    font-weight: 500;
+  }
+  p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    flex: 1;
+  }
+  @media (max-width: 560px) {
+    .card {
+      flex-direction: row;
+    }
+    .media {
+      width: 118px;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      min-height: 118px;
+    }
+    .media img {
+      position: absolute;
+      inset: 0;
+    }
+    .placeholder span {
+      width: 54px;
+      height: 54px;
+      font-size: 1.6rem;
+      box-shadow: 0 0 0 5px #fff;
+    }
+    .placeholder small {
+      display: none;
+    }
+    .badge {
+      top: 0.4rem;
+      left: 0.4rem;
+      font-size: 0.62rem;
+    }
+    .info {
+      padding: 0.8rem 0.9rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+    }
+    p {
+      font-size: 0.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .add {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+</style>

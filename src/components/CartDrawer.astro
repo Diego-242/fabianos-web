@@ -1,0 +1,159 @@
+---
+import { url } from '../data/site';
+---
+
+<div class="scrim" id="scrim" transition:persist="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true" inert transition:persist="drawer">
+  <header>
+    <h3>Tu pedido</h3>
+    <button id="closeDrawer" aria-label="Cerrar">×</button>
+  </header>
+  <div class="body" id="drawerBody"></div>
+  <footer id="drawerFoot" hidden>
+    <div class="tot"><span>Total</span><span id="drawerTotal">$0.00</span></div>
+    <a class="btn btn-red" href={url('/pedido/')} data-close-drawer>Finalizar pedido →</a>
+    <button class="keep" data-close-drawer>Seguir viendo el menú</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite" transition:persist="toast"></div>
+
+<style is:global>
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 14, 8, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 60;
+  }
+  .scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(420px, 100vw);
+    background: var(--cream);
+    z-index: 70;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open {
+    transform: none;
+  }
+  .drawer > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.3rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer > header h3 {
+    font-size: 1.6rem;
+  }
+  .drawer > header button {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .drawer .body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 1.4rem;
+  }
+  .drawer > footer {
+    padding: 1.2rem 1.4rem;
+    border-top: 1px solid var(--line);
+    background: #fff;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .drawer > footer[hidden] {
+    display: none;
+  }
+  .tot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .keep {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: underline;
+  }
+  .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .line b {
+    display: block;
+    font-weight: 500;
+  }
+  .line small {
+    color: var(--muted);
+  }
+  .line-right {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .line-total {
+    min-width: 60px;
+    text-align: right;
+  }
+  .qty {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.15rem;
+  }
+  .qty button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  .qty button:hover {
+    background: var(--paper);
+  }
+  .cart-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+  }
+  .cart-empty-icon {
+    font-size: 3rem;
+  }
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translate(-50%, calc(100% + 3rem));
+    visibility: hidden;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 500;
+    z-index: 80;
+    transition: transform 0.3s, visibility 0.3s;
+    max-width: 90vw;
+  }
+  .toast.show {
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+</style>

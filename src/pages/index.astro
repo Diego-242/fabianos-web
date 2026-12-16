@@ -1,0 +1,476 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import DishCard from '../components/DishCard.astro';
+import { CATEGORIES, FEATURED, MENU, dishById, dishImage, dishesIn } from '../data/menu';
+import { LOCALES, url } from '../data/site';
+import { pizzaSVG } from '../scripts/pizza';
+import chalk from '../assets/chalkboard.jpg';
+import platter from '../assets/menu/plato-de-fabianos.jpg';
+import burger from '../assets/menu/hamburguesa-con-queso-americana.jpg';
+import cheesecake from '../assets/menu/cheesecake-con-moras.jpg';
+
+const featured = FEATURED.map(dishById).filter((d) => d !== undefined);
+const coverFor = (id: (typeof CATEGORIES)[number]['id']) => {
+  const d = dishesIn(id).find((x) => x.image);
+  return d ? dishImage(d) : null;
+};
+const marquee = ['Pizza suprema', 'Linguini carbonara', 'Alitas de pollo', 'Filete mignon', 'Calzone', 'Tiramisú', 'Pizza hawaiana', 'Camarones al ajillo', 'Tres leches', 'Stromboli'];
+---
+
+<Layout>
+  <section class="hero">
+    <Image src={chalk} alt="" class="hero-bg" widths={[960, 1920]} sizes="100vw" loading="eager" />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-status><span class="dot"></span><span data-status-text>Abierto hoy</span></span>
+        <h1>La mejor pizza <em>de Cuenca</em>, recién salida del horno.</h1>
+        <p class="lead">Pizzas, pastas, hamburguesas y parrilla en cinco locales. Elige, arma tu pizza y confirma tu pedido por WhatsApp en un minuto.</p>
+        <div class="ctas">
+          <a href={url('/menu/')} class="btn btn-red">Ver el menú →</a>
+          <a href={url('/arma-tu-pizza/')} class="btn btn-line">Arma tu pizza</a>
+        </div>
+        <div class="stats">
+          <div><b>{LOCALES.length}</b>locales</div>
+          <div><b>{MENU.length}</b>platos</div>
+          <div><b>18</b>pizzas</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="photo main"><Image src={platter} alt="Plato de Fabiano's para compartir" width={640} loading="eager" /></div>
+        <div class="photo s1"><Image src={burger} alt="Hamburguesa con queso" width={300} /></div>
+        <div class="photo s2"><Image src={cheesecake} alt="Cheesecake con moras" width={300} /></div>
+        <div class="sticker">Plato de<br /><b>Fabiano's</b><br />$13.69</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">{[...marquee, ...marquee].map((t) => <span>{t}</span>)}</div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">Explora el menú</span><h2>¿Qué se te <em>antoja</em> hoy?</h2></div>
+        <p>Cada categoría tiene su propia página. Toca una para ver los platos con foto y precio.</p>
+      </div>
+      <div class="cats reveal">
+        {
+          CATEGORIES.map((c) => {
+            const img = coverFor(c.id);
+            return (
+              <a class="cat-tile" href={url(`/menu/${c.id}/`)} style={`--c:${c.color}`}>
+                {img && <span class="cat-img"><Image src={img} alt="" width={240} /></span>}
+                <span class="cat-name">{c.name}</span>
+                <span class="cat-count">{dishesIn(c.id).length} platos →</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">Favoritos de la casa</span><h2>Lo que <em>más se pide</em></h2></div>
+        <a href={url('/menu/')} class="btn btn-line">Ver todo el menú</a>
+      </div>
+      <div class="grid reveal">{featured.map((d) => <DishCard dish={d} showCategory />)}</div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="builder-teaser reveal">
+        <div>
+          <span class="kicker">Pizza personalizada · desde $5.42</span>
+          <h2>Tres ingredientes.<br /><em>Tu receta.</em></h2>
+          <p>Escoge entre 14 ingredientes y mira cómo tu pizza toma forma antes de pedirla.</p>
+          <a href={url('/arma-tu-pizza/')} class="btn btn-cream">Armar mi pizza →</a>
+        </div>
+        <svg viewBox="0 0 300 300" class="spin-pizza" aria-hidden="true" set:html={pizzaSVG(['pepperoni', 'champinones', 'albahaca'], false)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">Encuéntranos</span><h2>Cinco locales, <em>una receta</em></h2></div>
+        <a href={url('/locales/')} class="btn btn-line">Ver mapa y horarios</a>
+      </div>
+      <div class="locs reveal">
+        {
+          LOCALES.map((l, i) => (
+            <a class="loc" href={url(`/locales/#${l.id}`)}>
+              <span class="num">{i + 1}</span>
+              <b>{l.name}</b>
+              <span>{l.address}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><span class="kicker">Así de fácil</span><h2>Pedir, <em>sin llamadas</em></h2></div></div>
+      <div class="steps reveal">
+        <div class="step"><h3>Elige</h3><p>Agrega platos del menú o arma tu pizza con 3 ingredientes.</p></div>
+        <div class="step"><h3>Delivery o retiro</h3><p>Escoge el local más cercano y, si es a domicilio, deja tu dirección.</p></div>
+        <div class="step"><h3>Confirma por WhatsApp</h3><p>Tu pedido llega completo al chat del local. Sin llamadas perdidas ni pedidos cancelados.</p></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    color: #f5ecdc;
+    padding: 4.5rem 0 5.5rem;
+    overflow: hidden;
+    background: #161210;
+  }
+  .hero :global(.hero-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+  .eyebrow .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffb4a6;
+  }
+  .eyebrow:global(.is-open) .dot {
+    background: #7cfc9a;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+    font-weight: 800;
+    margin: 1.2rem 0;
+    color: #fff;
+  }
+  h1 em {
+    color: var(--crust);
+    font-weight: 600;
+  }
+  .lead {
+    font-size: 1.15rem;
+    opacity: 0.8;
+    max-width: 40ch;
+  }
+  .ctas {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .stats {
+    display: flex;
+    gap: 2.4rem;
+    margin-top: 2.6rem;
+  }
+  .stats div {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+  .stats b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: #fff;
+  }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 540px;
+    width: 100%;
+    justify-self: center;
+  }
+  .photo {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo.main {
+    inset: 8% 8% 8% 8%;
+    border: 10px solid #2b231d;
+  }
+  .photo.s1 {
+    width: 32%;
+    aspect-ratio: 1;
+    left: -4%;
+    bottom: 2%;
+    border: 6px solid var(--cream);
+    animation: float 6s ease-in-out infinite;
+  }
+  .photo.s2 {
+    width: 26%;
+    aspect-ratio: 1;
+    right: -2%;
+    top: 0;
+    border: 6px solid var(--cream);
+    animation: float 5s ease-in-out infinite reverse;
+  }
+  .sticker {
+    position: absolute;
+    right: 0;
+    bottom: 10%;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--tomato);
+    color: #fff;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    transform: rotate(10deg);
+    box-shadow: var(--shadow);
+  }
+  .sticker b {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      max-width: 420px;
+    }
+  }
+
+  .marquee {
+    background: var(--tomato);
+    color: #fff;
+    overflow: hidden;
+    padding: 0.9rem 0;
+  }
+  .track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-style: italic;
+  }
+  .track span::after {
+    content: '✦';
+    margin-left: 2.5rem;
+    color: var(--crust);
+    font-style: normal;
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  section.tight {
+    padding-top: 0;
+  }
+
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .cat-tile {
+    position: relative;
+    min-height: 220px;
+    border-radius: 22px;
+    background: var(--c);
+    color: #fff;
+    padding: 1.2rem;
+    text-decoration: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.2s;
+  }
+  .cat-tile:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+  }
+  .cat-img {
+    position: absolute;
+    right: 0.9rem;
+    top: 0.9rem;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--cream);
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.25), 0 12px 20px -8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.4s;
+  }
+  .cat-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cat-tile:hover .cat-img {
+    transform: scale(1.08) rotate(8deg);
+  }
+  .cat-name {
+    position: relative;
+    z-index: 1;
+    padding-top: 6.4rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.45rem;
+    line-height: 1.05;
+  }
+  .cat-count {
+    position: relative;
+    font-size: 0.82rem;
+    opacity: 0.85;
+    margin-top: 0.3rem;
+  }
+
+  .builder-teaser {
+    background: var(--basil);
+    color: #f2efd9;
+    border-radius: 32px;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    overflow: hidden;
+  }
+  .builder-teaser .kicker {
+    color: var(--crust);
+  }
+  .builder-teaser h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+  }
+  .builder-teaser h2 em {
+    color: var(--crust);
+  }
+  .builder-teaser p {
+    opacity: 0.85;
+    margin: 1rem 0 1.6rem;
+    max-width: 40ch;
+  }
+  .spin-pizza {
+    width: 100%;
+    max-width: 380px;
+    justify-self: center;
+    animation: spin 60s linear infinite;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
+  }
+  @media (max-width: 800px) {
+    .builder-teaser {
+      grid-template-columns: 1fr;
+      padding: 2rem;
+    }
+  }
+
+  .locs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+  .loc {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 1.2rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: 0.15s;
+  }
+  .loc:hover {
+    border-color: var(--tomato);
+    transform: translateY(-3px);
+  }
+  .loc .num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--tomato);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .loc span:last-child {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    counter-reset: s;
+  }
+  .step {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.2rem;
+  }
+  .step::before {
+    counter-increment: s;
+    content: '0' counter(s);
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--tomato);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .step h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .step p {
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

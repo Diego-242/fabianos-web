@@ -1,0 +1,73 @@
+---
+// Logo nuevo: porción de pizza en un sello rojo + wordmark "Fabiano's".
+interface Props {
+  variant?: 'dark' | 'light';
+  compact?: boolean;
+}
+const { variant = 'dark', compact = false } = Astro.props;
+---
+
+<span class:list={['logo', variant, { compact }]}>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="18" fill="#D7351F"></rect>
+    <path d="M12 19 Q32 8 52 19 L32 55 Z" fill="#F6D47E"></path>
+    <path d="M12 19 Q32 8 52 19" fill="none" stroke="#E6A24B" stroke-width="7" stroke-linecap="round"></path>
+    <path d="M12 19 Q32 8 52 19" fill="none" stroke="#C9822F" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"></path>
+    <circle cx="26" cy="27" r="4.6" fill="#A9240F"></circle>
+    <circle cx="38.5" cy="28" r="4" fill="#A9240F"></circle>
+    <circle cx="32" cy="39.5" r="3.6" fill="#A9240F"></circle>
+    <path d="M22 33 q2 5 0 9" fill="none" stroke="#F6D47E" stroke-width="3.2" stroke-linecap="round"></path>
+  </svg>
+  {
+    !compact && (
+      <span class="words">
+        <span class="name">Fabiano's</span>
+        <span class="sub">Pizzería · Cuenca</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .mark {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .logo:hover .mark {
+    transform: rotate(-8deg) scale(1.05);
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sub {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--tomato);
+    margin-top: 0.25rem;
+  }
+  .light .name {
+    color: #fff;
+  }
+  .light .sub {
+    color: var(--crust);
+  }
+</style>

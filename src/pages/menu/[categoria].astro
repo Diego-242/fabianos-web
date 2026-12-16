@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import DishCard from '../../components/DishCard.astro';
+import { CATEGORIES, dishesIn, type Category } from '../../data/menu';
+import { money, url } from '../../data/site';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c, i) => ({
+    params: { categoria: c.id },
+    props: { cat: c, prev: CATEGORIES[(i - 1 + CATEGORIES.length) % CATEGORIES.length], next: CATEGORIES[(i + 1) % CATEGORIES.length] },
+  }));
+}
+
+interface Props {
+  cat: Category;
+  prev: Category;
+  next: Category;
+}
+const { cat, prev, next } = Astro.props;
+const dishes = dishesIn(cat.id);
+const min = Math.min(...dishes.map((d) => d.price));
+---
+
+<Layout title={cat.name} description={`${cat.name} de Fabiano's Cuenca: ${cat.blurb}`}>
+  <div class="cat-hero" style={`--c:${cat.color}`}>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href={url('/')}>Inicio</a> / <a href={url('/menu/')}>Menú</a> / <span>{cat.name}</span></nav>
+      <h1 class="page-title" transition:name={`cat-title`}>{cat.name}</h1>
+      <p class="page-lead">{cat.blurb}</p>
+      <div class="meta">
+        <span>{dishes.length} platos</span>
+        <span>Desde {money(min)}</span>
+      </div>
+    </div>
+  </div>
+
+  <CategoryTabs active={cat.id} />
+
+  <section class="wrap list">
+    <div class="grid">{dishes.map((d) => <DishCard dish={d} />)}</div>
+
+    <nav class="pager" aria-label="Otras categorías">
+      <a href={url(`/menu/${prev.id}/`)} class="pg prev"><small>← Anterior</small><b>{prev.name}</b></a>
+      <a href={url(`/menu/${next.id}/`)} class="pg next"><small>Siguiente →</small><b>{next.name}</b></a>
+    </nav>
+  </section>
+</Layout>
+
+<style>
+  .cat-hero {
+    background: var(--c);
+    color: #fff;
+    padding: 3rem 0 2.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-hero::after {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+  }
+  .cat-hero .crumbs,
+  .cat-hero .page-lead {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .meta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .meta span {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .list {
+    padding-top: 2.4rem;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .pg {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 1.2rem 1.4rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: 0.15s;
+  }
+  .pg:hover {
+    border-color: var(--ink);
+  }
+  .pg.next {
+    text-align: right;
+  }
+  .pg small {
+    color: var(--muted);
+  }
+  .pg b {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+</style>

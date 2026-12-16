@@ -1,0 +1,695 @@
+[
+ {
+  "id": "nudos-de-pan-de-ajo-6",
+  "cat": "aperitivos",
+  "name": "Nudos de pan de ajo (6)",
+  "price": 3.35,
+  "from": false,
+  "desc": "",
+  "image": "nudos-de-pan-de-ajo-6.png"
+ },
+ {
+  "id": "papas-rellenas",
+  "cat": "aperitivos",
+  "name": "Papas rellenas",
+  "price": 5.45,
+  "from": false,
+  "desc": "Cáscaras de papa crujientes rellenas de puré de papas, queso cheddar fundido, tocino y cebollín.",
+  "image": null
+ },
+ {
+  "id": "aros-de-cebolla",
+  "cat": "aperitivos",
+  "name": "Aros de cebolla",
+  "price": 4.15,
+  "from": false,
+  "desc": "",
+  "image": null
+ },
+ {
+  "id": "papas-fritas",
+  "cat": "aperitivos",
+  "name": "Papas fritas",
+  "price": 3.39,
+  "from": false,
+  "desc": "",
+  "image": null
+ },
+ {
+  "id": "salsa-de-7-capas",
+  "cat": "aperitivos",
+  "name": "Salsa de 7 capas",
+  "price": 6.2,
+  "from": false,
+  "desc": "Chili con carne y frijoles, pico de gallo, guacamole, crema agria, lechuga y queso cheddar, servido con nachos.",
+  "image": null
+ },
+ {
+  "id": "calamares-fritos",
+  "cat": "aperitivos",
+  "name": "Calamares fritos",
+  "price": 6.99,
+  "from": false,
+  "desc": "",
+  "image": "calamares-fritos.png"
+ },
+ {
+  "id": "alitas-de-pollo",
+  "cat": "aperitivos",
+  "name": "Alitas de pollo",
+  "price": 7.15,
+  "from": true,
+  "desc": "Barbacoa, picantes o sal y pimienta.",
+  "image": "alitas-de-pollo.png"
+ },
+ {
+  "id": "wrap-blt-con-pollo",
+  "cat": "aperitivos",
+  "name": "Wrap BLT con pollo",
+  "price": 5.5,
+  "from": false,
+  "desc": "Tocino, pollo, lechuga, tomate y papas fritas.",
+  "image": "wrap-blt-con-pollo.png"
+ },
+ {
+  "id": "wrap-con-jamon-y-tocino",
+  "cat": "aperitivos",
+  "name": "Wrap con jamón y tocino",
+  "price": 5.5,
+  "from": false,
+  "desc": "Jamón, tocino, lechuga, tomates y papas fritas.",
+  "image": "wrap-con-jamon-y-tocino.png"
+ },
+ {
+  "id": "palitos-de-mozzarella",
+  "cat": "aperitivos",
+  "name": "Palitos de mozzarella",
+  "price": 4.69,
+  "from": false,
+  "desc": "",
+  "image": null
+ },
+ {
+  "id": "plato-de-fabianos",
+  "cat": "aperitivos",
+  "name": "Plato de Fabiano's",
+  "price": 13.69,
+  "from": false,
+  "desc": "6 alitas de pollo, 4 palitos de mozzarella, 2 papas rellenas, aros de cebolla y albóndigas con tocino.",
+  "image": "plato-de-fabianos.jpg"
+ },
+ {
+  "id": "camarones-fritos",
+  "cat": "aperitivos",
+  "name": "Camarones fritos",
+  "price": 10.15,
+  "from": false,
+  "desc": "",
+  "image": "camarones-fritos.jpg"
+ },
+ {
+  "id": "ensalada-cesar",
+  "cat": "aperitivos",
+  "name": "Ensalada César",
+  "price": 6.59,
+  "from": false,
+  "desc": "Pollo, lechuga, crutones, queso parmesano, aderezo César.",
+  "image": "ensalada-cesar.png"
+ },
+ {
+  "id": "ensalada-italiana",
+  "cat": "aperitivos",
+  "name": "Ensalada italiana",
+  "price": 4.59,
+  "from": false,
+  "desc": "Lechuga, tomates, cebollas, aderezo italiano.",
+  "image": "ensalada-italiana.png"
+ },
+ {
+  "id": "ensalada-fabianos",
+  "cat": "aperitivos",
+  "name": "Ensalada Fabiano's",
+  "price": 6.59,
+  "from": false,
+  "desc": "Jamón, salami, lechuga, tomates, cebollas, aderezo italiano.",
+  "image": "ensalada-fabianos.png"
+ },
+ {
+  "id": "ensalada-del-chef",
+  "cat": "aperitivos",
+  "name": "Ensalada del chef",
+  "price": 6.59,
+  "from": false,
+  "desc": "Pollo empanizado, aguacate, cebolla morada, tomate cherry, lechuga, aderezo ranch.",
+  "image": "ensalada-del-chef.png"
+ },
+ {
+  "id": "linguini-carbonara",
+  "cat": "pastas",
+  "name": "Linguini carbonara",
+  "price": 8,
+  "from": false,
+  "desc": "Tocino, champiñones, salsa carbonara.",
+  "image": "linguini-carbonara.png"
+ },
+ {
+  "id": "stroganoff-de-res",
+  "cat": "pastas",
+  "name": "Stroganoff de res",
+  "price": 8,
+  "from": false,
+  "desc": "Carne de res con champiñones en salsa de crema agria servida con espaguetis.",
+  "image": "stroganoff-de-res.png"
+ },
+ {
+  "id": "espagueti-con-albondigas",
+  "cat": "pastas",
+  "name": "Espagueti con albóndigas",
+  "price": 8,
+  "from": false,
+  "desc": "",
+  "image": "espagueti-con-albondigas.png"
+ },
+ {
+  "id": "pollo-santa-fe",
+  "cat": "pastas",
+  "name": "Pollo Santa Fe",
+  "price": 8,
+  "from": false,
+  "desc": "Pechuga de pollo con tomate seco en salsa cremosa con especias italianas.",
+  "image": "pollo-santa-fe.jpg"
+ },
+ {
+  "id": "penne-a-la-vodka",
+  "cat": "pastas",
+  "name": "Penne a la vodka",
+  "price": 8,
+  "from": false,
+  "desc": "Pechuga de pollo a la parrilla en salsa de vodka, servida con pasta penne.",
+  "image": "penne-a-la-vodka.png"
+ },
+ {
+  "id": "pollo-piccata",
+  "cat": "pastas",
+  "name": "Pollo piccata",
+  "price": 8,
+  "from": false,
+  "desc": "Pechuga de pollo, alcaparras, salsa de limón.",
+  "image": "pollo-piccata.png"
+ },
+ {
+  "id": "pollo-marsala",
+  "cat": "pastas",
+  "name": "Pollo marsala",
+  "price": 8,
+  "from": false,
+  "desc": "Pechuga de pollo con champiñones servida en salsa Marsala, acompañada de espaguetis.",
+  "image": "pollo-marsala.png"
+ },
+ {
+  "id": "pollo-a-la-parmesana",
+  "cat": "pastas",
+  "name": "Pollo a la parmesana",
+  "price": 8,
+  "from": false,
+  "desc": "Pechuga de pollo empanizada con queso mozzarella servida con espaguetis en salsa marinera.",
+  "image": "pollo-a-la-parmesana.png"
+ },
+ {
+  "id": "pasta-al-pesto",
+  "cat": "pastas",
+  "name": "Pasta al pesto",
+  "price": 8,
+  "from": false,
+  "desc": "Salsa de albahaca y maní con champiñones y pollo.",
+  "image": "pasta-al-pesto.jpg"
+ },
+ {
+  "id": "berenjenas-a-la-parmesana",
+  "cat": "pastas",
+  "name": "Berenjenas a la parmesana",
+  "price": 8,
+  "from": false,
+  "desc": "Berenjena empanizada con queso mozzarella, salsa marinera y albahaca.",
+  "image": "berenjenas-a-la-parmesana.png"
+ },
+ {
+  "id": "lasana",
+  "cat": "pastas",
+  "name": "Lasaña",
+  "price": 6.2,
+  "from": false,
+  "desc": "Elige carne, pollo o verduras.",
+  "image": "lasana.png"
+ },
+ {
+  "id": "espagueti-vegetariano",
+  "cat": "pastas",
+  "name": "Espagueti vegetariano",
+  "price": 8,
+  "from": false,
+  "desc": "Champiñones, tomates cherry, cebolla, pimiento y brócoli en aceite de oliva.",
+  "image": "espagueti-vegetariano.jpg"
+ },
+ {
+  "id": "ziti-al-horno",
+  "cat": "pastas",
+  "name": "Ziti al horno",
+  "price": 8,
+  "from": false,
+  "desc": "Pasta penne, queso mozzarella, queso ricotta, queso parmesano, queso cheddar y salsa marinera.",
+  "image": "ziti-al-horno.png"
+ },
+ {
+  "id": "camarones-alfredo",
+  "cat": "pastas",
+  "name": "Camarones Alfredo",
+  "price": 11.16,
+  "from": false,
+  "desc": "Maíz, arvejas, brócoli y camarones en salsa Alfredo.",
+  "image": "camarones-alfredo.jpg"
+ },
+ {
+  "id": "pasta-del-pescador",
+  "cat": "pastas",
+  "name": "Pasta del pescador",
+  "price": 11.16,
+  "from": false,
+  "desc": "Camarones y calamares servidos en salsa marinera con spaghetti.",
+  "image": "pasta-del-pescador.png"
+ },
+ {
+  "id": "camarones-al-ajillo",
+  "cat": "pastas",
+  "name": "Camarones al ajillo",
+  "price": 11.16,
+  "from": false,
+  "desc": "Camarones con ajo y mantequilla, perejil y vino blanco servidos sobre espaguetis.",
+  "image": "camarones-al-ajillo.png"
+ },
+ {
+  "id": "frutos-del-mar",
+  "cat": "pastas",
+  "name": "Frutos del mar",
+  "price": 11.16,
+  "from": false,
+  "desc": "Camarones, calamares, almejas, mejillones, maíz y arvejas en salsa de vino blanco servidos sobre espaguetis.",
+  "image": "frutos-del-mar.png"
+ },
+ {
+  "id": "tilapia-a-la-francesa",
+  "cat": "pastas",
+  "name": "Tilapia a la francesa",
+  "price": 11.16,
+  "from": false,
+  "desc": "Tilapia en salsa de limón, puré de papas y ensalada.",
+  "image": "tilapia-a-la-francesa.png"
+ },
+ {
+  "id": "pizza-amante-de-la-carne",
+  "cat": "pizzas",
+  "name": "Pizza amante de la carne",
+  "price": 7.48,
+  "from": true,
+  "desc": "Salami, pepperoni, tocino, salchicha italiana.",
+  "image": "pizza-amante-de-la-carne.png"
+ },
+ {
+  "id": "pizza-al-pesto",
+  "cat": "pizzas",
+  "name": "Pizza al pesto",
+  "price": 7.48,
+  "from": true,
+  "desc": "Pollo, champiñones, tomates cherry y albahaca fresca en salsa pesto.",
+  "image": null
+ },
+ {
+  "id": "pizza-de-pollo-bbq",
+  "cat": "pizzas",
+  "name": "Pizza de pollo BBQ",
+  "price": 7.48,
+  "from": true,
+  "desc": "Pollo, cebolla, cilantro, base de salsa barbacoa.",
+  "image": null
+ },
+ {
+  "id": "pizza-de-jalapeno-con-pollo",
+  "cat": "pizzas",
+  "name": "Pizza de jalapeño con pollo",
+  "price": 7.48,
+  "from": true,
+  "desc": "Jalapeños, pollo, pepperoni, champiñones, con base de salsa blanca de ajo.",
+  "image": "pizza-de-jalapeno-con-pollo.png"
+ },
+ {
+  "id": "pizza-de-pollo-bufalo",
+  "cat": "pizzas",
+  "name": "Pizza de pollo búfalo",
+  "price": 7.48,
+  "from": true,
+  "desc": "Pollo, aderezo ranch, salsa búfalo, cebolla verde.",
+  "image": "pizza-de-pollo-bufalo.jpg"
+ },
+ {
+  "id": "pizza-lasana",
+  "cat": "pizzas",
+  "name": "Pizza lasaña",
+  "price": 7.48,
+  "from": true,
+  "desc": "Salsa marinera, carne molida, queso ricotta, queso mozzarella, perejil.",
+  "image": "pizza-lasana.png"
+ },
+ {
+  "id": "pizza-de-ranch-y-pollo",
+  "cat": "pizzas",
+  "name": "Pizza de ranch y pollo",
+  "price": 7.48,
+  "from": true,
+  "desc": "Pollo, tocino, aderezo ranch y perejil.",
+  "image": "pizza-de-ranch-y-pollo.png"
+ },
+ {
+  "id": "pizza-burger-con-queso-cheddar-y-tocino",
+  "cat": "pizzas",
+  "name": "Pizza burger con queso cheddar y tocino",
+  "price": 7.48,
+  "from": true,
+  "desc": "Queso cheddar y mozzarella, tocino, albóndigas.",
+  "image": null
+ },
+ {
+  "id": "especial-de-fabianos",
+  "cat": "pizzas",
+  "name": "Especial de Fabiano's",
+  "price": 7.48,
+  "from": true,
+  "desc": "Tocino, pepperoni, jamón, salchicha italiana, champiñones, cebollas, pimientos.",
+  "image": "especial-de-fabianos.png"
+ },
+ {
+  "id": "pizza-suprema",
+  "cat": "pizzas",
+  "name": "Pizza suprema",
+  "price": 7.48,
+  "from": true,
+  "desc": "Pepperoni, jamón, tocino, champiñones, cebollas, pimientos, aceitunas.",
+  "image": "pizza-suprema.png"
+ },
+ {
+  "id": "pizza-hawaiana",
+  "cat": "pizzas",
+  "name": "Pizza hawaiana",
+  "price": 7.48,
+  "from": true,
+  "desc": "Piña, jamón, tocino.",
+  "image": "pizza-hawaiana.png"
+ },
+ {
+  "id": "pizza-de-pollo-primavera",
+  "cat": "pizzas",
+  "name": "Pizza de pollo primavera",
+  "price": 7.48,
+  "from": true,
+  "desc": "Salsa Alfredo, maíz, arvejas, pollo, champiñones y perejil.",
+  "image": null
+ },
+ {
+  "id": "pizza-de-camarones",
+  "cat": "pizzas",
+  "name": "Pizza de camarones",
+  "price": 8.5,
+  "from": true,
+  "desc": "Camarones, champiñones, tocino, perejil y salsa Alfredo.",
+  "image": "pizza-de-camarones.png"
+ },
+ {
+  "id": "pizza-margarita",
+  "cat": "pizzas",
+  "name": "Pizza margarita",
+  "price": 7.48,
+  "from": true,
+  "desc": "Salsa de ajo, tomates, albahaca.",
+  "image": "pizza-margarita.png"
+ },
+ {
+  "id": "pizza-vegetariana",
+  "cat": "pizzas",
+  "name": "Pizza vegetariana",
+  "price": 7.48,
+  "from": true,
+  "desc": "Cebollas, pimientos, aceitunas, champiñones, brócoli.",
+  "image": "pizza-vegetariana.png"
+ },
+ {
+  "id": "sueno-de-california",
+  "cat": "pizzas",
+  "name": "Sueño de California",
+  "price": 7.48,
+  "from": true,
+  "desc": "Aguacate, berenjena, champiñones, tomates, perejil, cebollas.",
+  "image": "sueno-de-california.jpg"
+ },
+ {
+  "id": "pizza-florentina",
+  "cat": "pizzas",
+  "name": "Pizza florentina",
+  "price": 7.48,
+  "from": true,
+  "desc": "Espinacas, salsa de ajo, queso ricotta, tocino (opcional)",
+  "image": "pizza-florentina.png"
+ },
+ {
+  "id": "pizza-personalizada",
+  "cat": "pizzas",
+  "name": "Pizza personalizada",
+  "price": 5.42,
+  "from": true,
+  "desc": "Elige tres (3) ingredientes a tu gusto.",
+  "image": "pizza-personalizada.png"
+ },
+ {
+  "id": "stromboli",
+  "cat": "del-horno",
+  "name": "Stromboli",
+  "price": 6.8,
+  "from": true,
+  "desc": "",
+  "image": "stromboli.png"
+ },
+ {
+  "id": "calzone",
+  "cat": "del-horno",
+  "name": "Calzone",
+  "price": 6.02,
+  "from": true,
+  "desc": "",
+  "image": "calzone.png"
+ },
+ {
+  "id": "hamburguesa-con-queso-americana",
+  "cat": "hamburguesas",
+  "name": "Hamburguesa con queso americana",
+  "price": 7.1,
+  "from": false,
+  "desc": "Carne de 130 g, lechuga, cebolla, tomate y queso americano. Incluye papas fritas y 2 alitas.",
+  "image": "hamburguesa-con-queso-americana.jpg"
+ },
+ {
+  "id": "hamburguesa-brasilena",
+  "cat": "hamburguesas",
+  "name": "Hamburguesa brasileña",
+  "price": 7.85,
+  "from": false,
+  "desc": "Carne de 130 g, lechuga, cebolla, tomate, queso americano, maíz, salami y huevo frito. Incluye papas fritas y 2 alitas.",
+  "image": "hamburguesa-con-queso-americana.jpg"
+ },
+ {
+  "id": "hamburguesa-con-queso-fabianos",
+  "cat": "hamburguesas",
+  "name": "Hamburguesa con queso Fabiano's",
+  "price": 7.6,
+  "from": false,
+  "desc": "Carne de 130 g, lechuga, cebolla, tomate, queso americano, tocineta y aguacate. Incluye papas fritas y 2 alitas.",
+  "image": "hamburguesa-con-queso-americana.jpg"
+ },
+ {
+  "id": "sandwich-de-pollo-al-pesto",
+  "cat": "sandwiches",
+  "name": "Sándwich de pollo al pesto",
+  "price": 6.8,
+  "from": false,
+  "desc": "Pollo a la parrilla, tomate cherry, champiñones, queso mozzarella en salsa pesto y mayonesa.",
+  "image": "sandwich-de-pollo-al-pesto.jpg"
+ },
+ {
+  "id": "sandwich-de-pollo-y-tocino-fabianos",
+  "cat": "sandwiches",
+  "name": "Sándwich de pollo y tocino Fabiano's",
+  "price": 6.8,
+  "from": false,
+  "desc": "Pollo empanizado, tocino, queso mozzarella y cheddar, lechuga, tomate, mayonesa y mostaza.",
+  "image": "sandwich-de-pollo-y-tocino-fabianos.jpg"
+ },
+ {
+  "id": "sandwich-italiano",
+  "cat": "sandwiches",
+  "name": "Sándwich italiano",
+  "price": 6.8,
+  "from": false,
+  "desc": "Jamón, salami, queso mozzarella, lechuga, tomate, mostaza y mayonesa.",
+  "image": "sandwich-italiano.jpg"
+ },
+ {
+  "id": "sandwich-a-la-parmesana",
+  "cat": "sandwiches",
+  "name": "Sándwich a la parmesana",
+  "price": 6.8,
+  "from": false,
+  "desc": "",
+  "image": "sandwich-a-la-parmesana.jpg"
+ },
+ {
+  "id": "costillas-a-la-parrilla",
+  "cat": "parrilla",
+  "name": "Costillas a la parrilla",
+  "price": 11.9,
+  "from": false,
+  "desc": "Costillas a la parrilla de 350 g servidas con ensalada mixta, maíz y guarnición de papas a elegir.",
+  "image": null
+ },
+ {
+  "id": "pechuga-de-pollo-con-finas-hierbas",
+  "cat": "parrilla",
+  "name": "Pechuga de pollo con finas hierbas",
+  "price": 11.4,
+  "from": false,
+  "desc": "250 g de pechuga de pollo a la parrilla servida con ensalada mixta, maíz y guarnición de papas a elegir.",
+  "image": null
+ },
+ {
+  "id": "filete-mignon",
+  "cat": "parrilla",
+  "name": "Filete mignon",
+  "price": 13.99,
+  "from": false,
+  "desc": "Lomo fino a la parrilla de 220 g servido con ensalada mixta, maíz y guarnición de papas a elegir.",
+  "image": null
+ },
+ {
+  "id": "brownie-duende",
+  "cat": "postres",
+  "name": "Brownie Duende",
+  "price": 4.65,
+  "from": false,
+  "desc": "",
+  "image": "brownie-duende.jpg"
+ },
+ {
+  "id": "pastel-de-chocolate",
+  "cat": "postres",
+  "name": "Pastel de chocolate",
+  "price": 4.65,
+  "from": false,
+  "desc": "",
+  "image": "pastel-de-chocolate.jpg"
+ },
+ {
+  "id": "pie-de-manzana",
+  "cat": "postres",
+  "name": "Pie de manzana",
+  "price": 4.65,
+  "from": false,
+  "desc": "",
+  "image": "pie-de-manzana.png"
+ },
+ {
+  "id": "cannoli",
+  "cat": "postres",
+  "name": "Cannoli",
+  "price": 3.59,
+  "from": false,
+  "desc": "",
+  "image": "cannoli.png"
+ },
+ {
+  "id": "cheesecake-con-moras",
+  "cat": "postres",
+  "name": "Cheesecake con moras",
+  "price": 4.49,
+  "from": false,
+  "desc": "",
+  "image": "cheesecake-con-moras.jpg"
+ },
+ {
+  "id": "tiramisu",
+  "cat": "postres",
+  "name": "Tiramisú",
+  "price": 4.49,
+  "from": false,
+  "desc": "",
+  "image": "tiramisu.png"
+ },
+ {
+  "id": "tres-leches",
+  "cat": "postres",
+  "name": "Tres leches",
+  "price": 4.8,
+  "from": false,
+  "desc": "",
+  "image": null
+ },
+ {
+  "id": "cola-1-litro",
+  "cat": "bebidas",
+  "name": "Cola 1 litro",
+  "price": 3.12,
+  "from": false,
+  "desc": "",
+  "image": "cola-1-litro.jpg"
+ },
+ {
+  "id": "cola-personal",
+  "cat": "bebidas",
+  "name": "Cola personal",
+  "price": 0.96,
+  "from": true,
+  "desc": "",
+  "image": "cola-personal.jpg"
+ },
+ {
+  "id": "jugos",
+  "cat": "bebidas",
+  "name": "Jugos",
+  "price": 2.36,
+  "from": false,
+  "desc": "",
+  "image": "jugos.jpg"
+ },
+ {
+  "id": "club",
+  "cat": "bebidas",
+  "name": "Club",
+  "price": 2.33,
+  "from": true,
+  "desc": "",
+  "image": "club.jpg"
+ },
+ {
+  "id": "jugos-naturales",
+  "cat": "bebidas",
+  "name": "Jugos naturales",
+  "price": 2.26,
+  "from": false,
+  "desc": "",
+  "image": "jugos-naturales.jpg"
+ },
+ {
+  "id": "pilsener",
+  "cat": "bebidas",
+  "name": "Pilsener",
+  "price": 2.33,
+  "from": true,
+  "desc": "",
+  "image": "pilsener.jpg"
+ }
+]
