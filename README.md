@@ -43,5 +43,4 @@ npx astro check  # revisión de tipos
 
 ## Publicar en GitHub Pages
 
-El workflow `.github/workflows/deploy.yml` se ejecuta a mano: **Actions → Publicar en GitHub Pages → Run workflow**.
-Antes de ejecutarlo, activa **Settings → Pages → Source: GitHub Actions**. GitHub Pages exige que el repositorio sea público, salvo en los planes de pago.
+Cada push a `main` publica el sitio con el workflow `.github/workflows/deploy.yml` (requiere **Settings → Pages → Source: GitHub Actions**).
